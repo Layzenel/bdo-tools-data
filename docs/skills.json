@@ -4364,7 +4364,7 @@
 "9907":{"classes":["agent"],"en":"Pistol Whip I","ru":"Рукоять правосудия I","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9907.webp","cooldown":3000},
 "9908":{"classes":["agent"],"en":"Pistol Whip II","ru":"Рукоять правосудия II","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9907.webp","cooldown":3000},
 "9909":{"classes":["agent"],"max":true,"en":"Absolute: Pistol Whip","ru":"Абсолют: Рукоять правосудия","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9909.webp","cooldown":3000},
-"9910":{"classes":["agent"],"en":"Reaper's Mercy I","ru":"Милосердие жнеца I","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9910.webp","cooldown":15000},
+"9910":{"classes":["agent"],"en":"Reaper's Mercy I","ru":"Милосердие Жнеца I","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9910.webp","cooldown":15000},
 "9911":{"classes":["agent"],"en":"Reaper's Mercy II","ru":"Милосердие Жнеца II","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9910.webp","cooldown":14000},
 "9912":{"classes":["agent"],"en":"Reaper's Mercy III","ru":"Милосердие Жнеца III","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9910.webp","cooldown":12000},
 "9913":{"classes":["agent"],"max":true,"en":"Absolute: Reaper's Mercy","ru":"Абсолют: Милосердие Жнеца","icon":"/assets/ui_texture/icon/new_icon/04_pc_skill/01_pc_skill/34_pgms_skill/pgms_skill_9913.webp","primeVariant":true,"cooldown":13000},
