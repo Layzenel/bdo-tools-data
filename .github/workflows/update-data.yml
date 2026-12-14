@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: "17 5 * * *"   # каждый день, 05:17 UTC
   workflow_dispatch:
+    inputs:
+      refresh_details:
+        description: "Полностью обновить тултипы (RU/EN)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # коммит данных
@@ -44,11 +49,16 @@ jobs:
 
       - name: Build skill catalog
         id: catalog
-        # Подробности для тултипов: каждый день — только новых навыков, по четвергам (после патча) — всех
+        # По расписанию в четверг или по явному запросу перекачиваем и существующие тултипы.
+        env:
+          MANUAL_REFRESH_DETAILS: ${{ inputs.refresh_details }}
+          CATALOG_EVENT: ${{ github.event_name }}
         run: |
           chmod +x gradlew
           refresh=""
-          if [ "$(date -u +%u)" = "4" ]; then refresh="--refresh-details"; fi
+          if [ "$MANUAL_REFRESH_DETAILS" = "true" ] || { [ "$CATALOG_EVENT" = "schedule" ] && [ "$(date -u +%u)" = "4" ]; }; then
+            refresh="--refresh-details"
+          fi
           ./gradlew test run --args="docs/skills.json $refresh"
 
       - name: Commit changes

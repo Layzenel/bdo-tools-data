@@ -1,6 +1,7 @@
 package com.layzen.bdotools.tools.skillcatalog
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.net.URI
@@ -43,17 +44,12 @@ class BdocodexRabamApi(
             .header("User-Agent", USER_AGENT)
             .timeout(Duration.ofMinutes(2))
             .build()
-        val body = withRetry("bdocodex, класс $treeNumber", log) {
+        return loadBdocodexSkillList("bdocodex, класс $treeNumber", log) {
             val response = client.send(request, HttpResponse.BodyHandlers.ofString())
             if (response.statusCode() != 200) throw IOException("HTTP ${response.statusCode()}")
             response.body()
         }
-        return json.decodeFromString<SkillListResponse>(body.removePrefix("﻿")).data
     }
-
-    /** Ответ `skill_list2`: HTML в поле `data`. */
-    @Serializable
-    private data class SkillListResponse(val data: String)
 
     private companion object {
         const val ENDPOINT = "https://bdocodex.com/ajax.php?a=skill_list2&l=us"
@@ -63,6 +59,27 @@ class BdocodexRabamApi(
         const val ANY_CLASS = "0"
     }
 }
+
+/** HTTP 200 сам по себе не означает, что конструктор вернул дерево навыков. */
+internal fun loadBdocodexSkillList(
+    what: String,
+    log: (String) -> Unit,
+    attempts: Int = 4,
+    pauseMs: Long = 10_000L,
+    fetch: () -> String,
+): String = withRetry(what, log, attempts, pauseMs) {
+    val body = fetch().removePrefix("\uFEFF")
+    val data = try {
+        json.decodeFromString<SkillListResponse>(body).data
+    } catch (e: SerializationException) {
+        throw IOException("некорректный JSON ответа", e)
+    }
+    if (data.isBlank()) throw IOException("пустое поле data")
+    data
+}
+
+@Serializable
+private data class SkillListResponse(val data: String)
 
 /** Рабамы из HTML конструктора bdocodex: навыки `skill_groups` с двумя исходными навыками. Нет переменной — пусто. */
 fun parseRabams(html: String): List<Rabam> {
